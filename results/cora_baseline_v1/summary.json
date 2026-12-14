@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "experiment": "cora_mlp_gcn_baseline_v1",
+  "code_version": "working-tree-no-commit",
+  "seed_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "models": {
+    "mlp": {
+      "model": "mlp",
+      "runs": 10,
+      "best_epoch_mean": 35.9,
+      "val_accuracy_mean": 0.5949999988079071,
+      "val_accuracy_sample_std": 0.012552112909615505,
+      "val_macro_f1_mean": 0.5874766051769257,
+      "val_macro_f1_sample_std": 0.01214188854258743,
+      "test_accuracy_mean": 0.572300010919571,
+      "test_accuracy_sample_std": 0.014862707306700652,
+      "test_macro_f1_mean": 0.5577579200267792,
+      "test_macro_f1_sample_std": 0.013767847546237407
+    },
+    "gcn": {
+      "model": "gcn",
+      "runs": 10,
+      "best_epoch_mean": 17.7,
+      "val_accuracy_mean": 0.790200001001358,
+      "val_accuracy_sample_std": 0.009065200960919718,
+      "val_macro_f1_mean": 0.7795372426509857,
+      "val_macro_f1_sample_std": 0.008655071548207622,
+      "test_accuracy_mean": 0.8060999989509583,
+      "test_accuracy_sample_std": 0.007607740575103984,
+      "test_macro_f1_mean": 0.7979426920413971,
+      "test_macro_f1_sample_std": 0.008434809485354508
+    }
+  },
+  "graph_gain_gcn_minus_mlp": {
+    "delta_val_accuracy": {
+      "n": 10,
+      "mean": 0.19520000219345093,
+      "sample_std": 0.018455954084504088
+    },
+    "delta_val_macro_f1": {
+      "n": 10,
+      "mean": 0.19206063747406005,
+      "sample_std": 0.017520685376978425
+    },
+    "delta_test_accuracy": {
+      "n": 10,
+      "mean": 0.23379998803138732,
+      "sample_std": 0.016123135321402336
+    },
+    "delta_test_macro_f1": {
+      "n": 10,
+      "mean": 0.2401847720146179,
+      "sample_std": 0.01630247158788993
+    }
+  },
+  "source_sha256": {
+    "configs/baseline.json": "7abce084c738632c0456def61207ee9e33134bdf3a2352ccca976c3b93e12abf",
+    "src/data.py": "43893d48cbbad99e95dabce3047c4a04136e616c507849153776597275774f45",
+    "src/metrics.py": "3bff533fa7a4df836d2b433da37194844761b8db5acdead3eeaf2a84eadf0e20",
+    "src/models/mlp.py": "9f74d0c09a2020d53781cffca7511075f7c5fb9948d00927877d01695260b7d0",
+    "src/models/gcn.py": "a40277aa1451eee3ff2054ee6ab2e367857d6b8d3bd98bddd42987e31a79cd8f",
+    "src/runner.py": "415b2a5afdf5066ab1dfa16f54fe3d99f1c8d58c80228688a79d355176767c13"
+  }
+}

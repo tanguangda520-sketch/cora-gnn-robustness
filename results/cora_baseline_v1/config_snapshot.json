@@ -1,0 +1,43 @@
+{
+  "experiment": "cora_mlp_gcn_baseline_v1",
+  "dataset": "Cora",
+  "split": "planetoid_public",
+  "device": "cpu",
+  "seed_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "selection": {
+    "primary_metric": "val_macro_f1",
+    "tie_breaker": "val_accuracy",
+    "earlier_epoch_on_remaining_tie": true
+  },
+  "models": {
+    "mlp": {
+      "hidden_dim": 64,
+      "dropout": 0.5,
+      "num_layers": 2,
+      "lr": 0.01,
+      "weight_decay": 0.0005,
+      "max_epochs": 200,
+      "patience": 50
+    },
+    "gcn": {
+      "hidden_dim": 64,
+      "dropout": 0.5,
+      "num_layers": 2,
+      "lr": 0.01,
+      "weight_decay": 0.0005,
+      "max_epochs": 200,
+      "patience": 50
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "code_version": "working-tree-no-commit",
+  "files": {
+    "configs/baseline.json": "7abce084c738632c0456def61207ee9e33134bdf3a2352ccca976c3b93e12abf",
+    "src/data.py": "43893d48cbbad99e95dabce3047c4a04136e616c507849153776597275774f45",
+    "src/metrics.py": "3bff533fa7a4df836d2b433da37194844761b8db5acdead3eeaf2a84eadf0e20",
+    "src/models/mlp.py": "9f74d0c09a2020d53781cffca7511075f7c5fb9948d00927877d01695260b7d0",
+    "src/models/gcn.py": "a40277aa1451eee3ff2054ee6ab2e367857d6b8d3bd98bddd42987e31a79cd8f",
+    "src/runner.py": "415b2a5afdf5066ab1dfa16f54fe3d99f1c8d58c80228688a79d355176767c13"
+  }
+}
