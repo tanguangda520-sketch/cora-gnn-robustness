@@ -29,3 +29,6 @@
 ```
 
 本地 results/oversmoothing/ 下有 config_snapshot.json、runs.csv、layers.csv、summary.csv 和按深度、种子保存的运行目录。每份 run.json 的 checkpoint_file 相对于该文件所在目录。
+
+
+**续跑限制**　协议指纹检查特征、边和三组 mask，未单独检查标签张量。此次原始数据的 SHA-256 已另存于本地 artifacts/p1/raw_sha256.csv。若替换数据文件或处理缓存，需先核对原始文件和处理来源，另建结果目录以避免混用。
