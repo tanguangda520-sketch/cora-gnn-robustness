@@ -1,6 +1,6 @@
 # Cora GNN 第 6、7 章加速实施计划
 
-> 按阶段验收。当前仅执行 P0，后续阶段待启动。
+> 按阶段验收。当前执行至 P2，P3 及后续阶段待启动。
 
 **目标**　在固定 Cora 公开划分下，研究传播深度和重连条件如何改变图结构收益。交付实验、图表及给 A 整合的中文章节稿。
 **架构**　从最新 main 创建 b/oversmoothing。B 复用公共数据、训练、表示提取、评估和结果接口。新增通用行为先与 A 对齐输入输出及调用位置。
@@ -32,8 +32,8 @@
 
 ### Task 2 — P1 深度实验（1–2 h）
 
-- [ ] 在 src/analysis/representation.py 实现全节点离散度、归一化离散度和非零端点平均余弦。用常量、缩放和零向量测试。输入为第 0 层，最后一个 64 维隐藏层用于跨深度比较，logits 单列。
-- [ ] experiments/b02_oversmoothing.py 用 RunConfig、train_model 和 get_representations 验证 2/4/8 层形状、历史及 seed 1 的验证结果。锁定后新增 20 次训练。
+- [x] 在 src/analysis/representation.py 实现全节点离散度、归一化离散度和非零端点平均余弦。用常量、缩放和零向量测试。输入为第 0 层，最后一个 64 维隐藏层用于跨深度比较，logits 单列。
+- [x] experiments/b02_oversmoothing.py 用 RunConfig、train_model 和 get_representations 验证 2/4/8 层形状、历史及 seed 1 的验证结果。锁定后新增 20 次训练。
 
 ### Task 3 — P2 两个机制对照（2–3 h）
 
