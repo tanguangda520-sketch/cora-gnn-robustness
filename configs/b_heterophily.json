@@ -1,0 +1,10 @@
+{
+  "experiment": "b_heterophily",
+  "baseline": "configs/baseline.json",
+  "rewire_seeds": [1001, 1002, 1003],
+  "ratios": [0, 0.25, 0.50, 1.00],
+  "undirected_edges": 5278,
+  "swap_targets": [0, 1320, 2639, 5278],
+  "sampling": "prefix of one unlabelled double-edge swap chain per seed",
+  "rounding": "nearest integer, ties up"
+}
