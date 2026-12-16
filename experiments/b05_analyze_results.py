@@ -70,6 +70,12 @@ def numeric(row, keys):
     return row
 
 
+def run_layers(rows, depth):
+    if [int(r["layer"]) for r in rows] != list(range(depth + 1)):
+        raise ValueError(f"Expected input, hidden layers and logits for depth {depth}")
+    return rows
+
+
 def load_depth(refs):
     def identity(r):
         return int(r["depth"]), int(r["train_seed"])
@@ -101,7 +107,7 @@ def load_depth(refs):
         if d == 2:
             for k, v in metrics(refs["gcn", s]).items():
                 check(row[k], v, "original "+k)
-        for j, local in enumerate(csv_rows(directory/"layers.csv")):
+        for j, local in enumerate(run_layers(csv_rows(directory/"layers.csv"), d)):
             point = layers[d, s, j]
             kind, width = ("input", 1433) if j == 0 else ("logits", 7) if j == d else ("hidden", 64)
             if local != point or point["kind"] != kind or int(point["width"]) != width:

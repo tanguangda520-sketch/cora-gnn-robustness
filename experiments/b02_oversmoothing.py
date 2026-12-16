@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 import torch
 import torch_geometric
 
+from experiments.a04_run_baselines import code_version
 from src.analysis.representation import representation_stats
 from src.data import load_cora, inspect_masks
 from src.results import save_history, save_json, write_csv, source_fingerprints
@@ -33,6 +34,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def run_version():
+    try:
+        return code_version()
+    except FileNotFoundError:  # Git may be absent in the portable archive.
+        return "working-tree-no-commit"
+
+
+def data_id(data):
+    return {k: hashlib.sha256(data[k].numpy().tobytes()).hexdigest()
+            for k in ("x", "edge_index", "train_mask", "val_mask", "test_mask", "y")}
+
+
 def protocol(data):
     study = read(ROOT / CONFIG)
     baseline = read(ROOT / study["baseline"])
@@ -41,9 +54,7 @@ def protocol(data):
         raise ValueError("Baseline differs from release")
     files = [*refs, CONFIG, "src/analysis/representation.py", "src/results.py",
              "experiments/b02_oversmoothing.py"]
-    inputs = {k: hashlib.sha256(data[k].numpy().tobytes()).hexdigest()
-              for k in ("x", "edge_index", "train_mask", "val_mask", "test_mask")}
-    return dict(study=study, baseline=baseline, inputs=inputs, split_counts=inspect_masks(data),
+    return dict(study=study, baseline=baseline, inputs=data_id(data), split_counts=inspect_masks(data),
                 sources=source_fingerprints(ROOT, files), python=platform.python_version(),
                 torch=str(torch.__version__), pyg=torch_geometric.__version__)
 
@@ -114,6 +125,7 @@ def train_or_reuse(folder, data, lock, depth, seed, smoke=False):
     test = ref["final_test_metrics"] if depth == 2 else evaluate(model, data, mask=data.test_mask)
     record = dict(experiment=lock["study"]["experiment"], dataset=base["dataset"], split=base["split"],
                   split_counts=lock["split_counts"], model="gcn", device="cpu", config=cfg,
+                  code_version=run_version(),
                   selection=base["selection"], depth=depth, seed=seed, train_seed=seed, best_epoch=best,
                   stopped_epoch=stop, parameter_count=sum(p.numel() for p in model.parameters()),
                   best_val_metrics=ref["best_val_metrics"] if depth == 2 else val,

@@ -293,7 +293,7 @@ def table(chapter, rows):
                  f'{r["test_macro_f1_mean"]:.4f} ± {r["test_macro_f1_sd"]:.4f}',
                  f'{r["normalized_spread_mean"]:.4f}', f'{r["edge_cosine_similarity_mean"]:.4f}'] for r in rows]
         widths = [.075, .13, .13, .17, .20, .17, .125]
-        note = "八层相对两层的准确率差值（百分点）"
+        note = "Cora 原图上八层相对两层的测试准确率差值（百分点）"
         result = f'{rows[-1]["delta_vs_2_pp"]:+.2f} ± {rows[-1]["delta_sd_pp"]:.2f}'
     else:
         fig = page("T7", "重连实验汇总", "准确率与 Macro-F1 使用测试集。收益为同种子 GCN 减 MLP 的准确率差。原图没有图间标准差。")

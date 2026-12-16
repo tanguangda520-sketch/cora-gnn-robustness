@@ -8,6 +8,24 @@ from experiments.b04_audit import homophily, aggregate, pair
 
 
 class HeterophilyTests(unittest.TestCase):
+    def test_depth_protocol_includes_labels(self):
+        from torch_geometric.data import Data
+        from experiments.b02_oversmoothing import protocol
+        data = Data(x=torch.ones(3, 2), edge_index=torch.tensor([[0, 1], [1, 0]]),
+                    y=torch.tensor([0, 1, 1]))
+        for key, mask in zip(("train_mask", "val_mask", "test_mask"), torch.eye(3, dtype=torch.bool)):
+            data[key] = mask
+        old = protocol(data)["inputs"]
+        data.y[1] = 0
+        self.assertNotEqual(old, protocol(data)["inputs"])
+
+    def test_run_metadata_has_a_code_version_outside_git(self):
+        from unittest.mock import patch
+        from experiments.b02_oversmoothing import run_version
+        with patch("experiments.b02_oversmoothing.code_version", side_effect=FileNotFoundError):
+            self.assertEqual(run_version(), "working-tree-no-commit")
+        self.assertTrue(run_version())
+
     def test_homophily_uses_degree_weighted_proportions(self):
         # Path 0-1-2-3, endpoint proportions 5/6 and 1/6.
         e = torch.tensor([[0,1,1,2,2,3], [1,0,2,1,3,2]])

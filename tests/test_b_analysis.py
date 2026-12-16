@@ -4,6 +4,14 @@ from experiments.b05_analyze_results import index, check_pairs, depth_contrast, 
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_single_run_requires_input_hidden_and_output_rows(self):
+        from experiments.b05_analyze_results import run_layers
+        rows = [dict(layer=str(i)) for i in range(3)]
+        self.assertEqual(run_layers(rows, 2), rows)
+        for bad in (rows[:-1], rows + rows[-1:], rows[:2] + rows[:1]):
+            with self.assertRaises(ValueError):
+                run_layers(bad, 2)
+
     def test_render_names_and_chapter_order(self):
         from experiments.b05_figures import PAGES
         keys = [key.split("_")[0] for key in PAGES]

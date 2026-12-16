@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch_geometric
 
-from experiments.b02_oversmoothing import check_history, read, sha
+from experiments.b02_oversmoothing import check_history, data_id, read, run_version, sha
 from src.analysis.rewiring import graph_stats, rewire_series
 from src.data import inspect_masks, load_cora
 from src.results import save_history, save_json, source_fingerprints
@@ -31,11 +31,6 @@ MATRIX = list(product((1001, 1002, 1003), (1320, 2639, 5278), range(1, 11)))
 def check_matrix(cells):
     if sorted(cells) != MATRIX:
         raise ValueError("Expected 90 unique (graph seed, swaps, train seed) combinations")
-
-
-def data_id(data):
-    return {k: hashlib.sha256(data[k].numpy().tobytes()).hexdigest()
-            for k in ("x", "edge_index", "train_mask", "val_mask", "test_mask", "y")}
 
 
 def load_graph(meta):
@@ -150,7 +145,7 @@ def run(cell, lock):
                       config=cfg, seed=seed, train_seed=seed, **{k: graph[k] for k in
                       ("rewire_seed", "perturb_seed", "rewire_ratio", "target_ratio")},
                       protocol_sha256=fingerprint(lock), source_sha256=lock["source_sha256"],
-                      selection=base["selection"], device="cpu",
+                      selection=base["selection"], device="cpu", code_version=run_version(),
                       parameter_count=sum(p.numel() for p in result.model.parameters()),
                       best_epoch=result.best_epoch, stopped_epoch=result.stopped_epoch,
                       best_val_metrics=result.best_val_metrics, final_test_metrics=scores,
