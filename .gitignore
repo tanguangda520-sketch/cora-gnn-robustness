@@ -12,5 +12,3 @@ artifacts/
 *.pt
 *.pth
 results/*_tmp/
-results/oversmoothing/
-results/heterophily/

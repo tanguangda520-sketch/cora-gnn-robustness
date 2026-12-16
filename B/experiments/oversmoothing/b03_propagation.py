@@ -1,0 +1,35 @@
+"""Fixed propagation control. Inputs are Cora features and edges only."""
+import json
+import torch
+
+from B import B_ROOT, ROOT
+from B.analysis.representation import representation_stats
+from B.analysis.propagation import propagate
+from src.data import load_cora
+from src.results import source_fingerprints, save_json, write_csv
+
+CONFIG = "B/configs/b_oversmoothing.json"
+
+
+def main():
+    config = json.loads((ROOT / CONFIG).read_text(encoding="utf-8"))
+    torch.set_num_threads(config["threads"])
+    data = load_cora()
+    out = B_ROOT / "results/oversmoothing/propagation"
+    sources = source_fingerprints(ROOT, [CONFIG, "src/data.py", "B/analysis/representation.py",
+                                         "B/analysis/propagation.py", "B/analysis/rewiring.py",
+                                         "B/experiments/oversmoothing/b03_propagation.py"])
+    rows = []
+    for k, h in propagate(data.x, data.edge_index, config["propagation_steps"]):
+        if k == 0 and not torch.equal(h, data.x.double()):
+            raise ValueError("Expected unmodified input at K=0")
+        rows.append(dict(k=k, **representation_stats(h, data.edge_index)))
+    write_csv(out / "metrics.csv", rows)
+    save_json(out / "config.json", dict(source_sha256=sources, steps=config["propagation_steps"],
+              dtype="float64", features="unmodified Planetoid Cora", self_loops=True,
+              normalization="D(A+I)^(-1/2) (A+I) D(A+I)^(-1/2)"))
+    print(f"Saved {len(rows)} propagation checkpoints")
+
+
+if __name__ == "__main__":
+    main()
