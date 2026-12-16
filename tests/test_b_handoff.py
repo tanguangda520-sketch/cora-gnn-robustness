@@ -13,9 +13,17 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(training_evidence(runs, histories, 8), 1)
 
     def test_missing_and_duplicate_figures_rejected(self):
-        for text in ("", "<!-- figure 6-1_performance -->\n"*10):
+        for text in ("", "![图 6-1](b_results/6-1_performance.png)\n"*10):
             with self.assertRaises(ValueError):
                 validate_report(text)
+
+    def test_published_report_uses_portable_figure_paths(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        text = (docs/"b_chapters_6_7.md").read_text(encoding="utf-8")
+        self.assertEqual(text.count("](b_results/"), 10)
+        converted = validate_report(text)
+        self.assertEqual(converted.count("](figures/png/"), 10)
+        self.assertNotIn("b_results/", converted)
 
     def test_preserves_bytes_and_does_not_package_other_files(self):
         from zipfile import ZipFile

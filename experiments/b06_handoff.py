@@ -10,7 +10,7 @@ from experiments.b05_figures import PAGES
 FIGS = ROOT/"artifacts/p4/figures"
 OUT = ROOT/"artifacts/p5/final"
 CHAPTERS = ROOT/"docs/b_chapters_6_7.md"
-MARKER = r"<!-- figure ([\w-]+) -->"
+MARKER = r"!\[[^\]]*\]\(b_results/([\w-]+)\.png\)"
 
 
 def training_evidence(runs, histories, depth):
@@ -28,7 +28,7 @@ def validate_report(text):
     names = [p for p in PAGES if not p.startswith("T")]
     if re.findall(MARKER, text) != names:
         raise ValueError("Missing, duplicate or misordered figures")
-    return re.sub(MARKER, lambda m: f"![图 {m[1][:3]}](../artifacts/p4/figures/png/{m[1]}.png)", text)
+    return text.replace("](b_results/", "](figures/png/")
 
 
 def verify():
@@ -76,7 +76,7 @@ def main():
     text = verify()
     OUT.mkdir(exist_ok=True, parents=True)
     illustrated = OUT/"Cora_chapters_6_7.md"
-    illustrated.write_text(text.replace("../artifacts/p4/figures/", "figures/"), encoding="utf-8")
+    illustrated.write_text(text, encoding="utf-8")
     for key in re.findall(MARKER, CHAPTERS.read_text(encoding="utf-8")):
         path = OUT/f"figures/png/{key}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -99,6 +99,10 @@ def main():
         for p in ROOT.glob(pattern):
             if p.is_file() and p.suffix in {".py", ".json", ".md", ".txt", ".csv", ".npy"}:
                 code[p.relative_to(ROOT).as_posix()] = p
+    for name in re.findall(MARKER, CHAPTERS.read_text(encoding="utf-8")):
+        code[f"docs/b_results/{name}.png"] = ROOT/f"docs/b_results/{name}.png"
+    for name in ("T6_depth.csv", "T7_rewiring.csv"):
+        code[f"docs/b_results/{name}"] = ROOT/f"docs/b_results/{name}"
     code["README.md"] = ROOT/"docs/b_handoff.md"
     write_package(OUT/"Cora_B_reproduce.zip", code)
     print("Verified 7 table rows, 10 figures, training histories and two archives.")
