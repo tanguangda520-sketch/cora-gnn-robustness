@@ -16,16 +16,6 @@
 
 完整汇总见 [`results/cora_baseline_v1/summary.json`](results/cora_baseline_v1/summary.json)，基线检查点见 [v0.1.0 Release](https://github.com/tanguangda520-sketch/cora-gnn-robustness/releases/tag/v0.1.0)。
 
-## 第 6、7 章实验结果
-
-在相同的 Cora 公开划分和训练种子 1–10 下，八层 GCN 的测试准确率为 76.81%，比两层低 3.80 个百分点。八层模型的隐藏层边余弦逐层升高，末隐藏层的全图归一化离散度却高于四层。现有证据不足以把性能下降单独归因于过平滑。
-
-对原图进行无标签、逐节点度守恒的重连，在每张新图上重训两层 GCN。以相同训练种子的 MLP 为参照，目标交换强度从 0.25 增至 0.50 时，测试准确率收益从 +7.32 变为 −8.82 个百分点。此时校正同质性仍为正。每个非零档位包含 3 张图，每张图训练 10 次。
-
-- [第 6、7 章正文与十张图](docs/b_chapters_6_7.md)
-- [深度实验汇总 CSV](docs/b_results/T6_depth.csv) 和 [重连实验汇总 CSV](docs/b_results/T7_rewiring.csv)
-- [复现步骤与字段说明](docs/b_handoff.md) 和 [图表统计口径](docs/b_p4_figures.md)
-
 ## 已实现
 
 - 两层 MLP 与可配置层数的 GCN
@@ -88,6 +78,7 @@ python -m experiments.a05_verify_baselines
 
 ## 文档
 
+- [过平滑与重连实验复现指南](B/docs/reproduction.md) · [第 6、7 章结果与图表](B/README.md)
 - [公共 API](docs/api.md)：数据、训练、评估、检查点与层间表示
 - [实验设计](docs/experiments.md)：基线、过平滑、异配和随机扰动
 - [结果记录](docs/results.md)：目录结构、结果字段与复现审计
@@ -100,7 +91,7 @@ src/           数据、模型、训练评估和结果保存
 experiments/   可重复运行的实验入口
 tests/         自动化测试
 docs/          接口与实验文档
-results/       基线记录与本地实验输出
+results/       基线历史、单次运行记录和汇总结果
 ```
 
 ## 开发进度
