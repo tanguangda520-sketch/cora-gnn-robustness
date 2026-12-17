@@ -16,6 +16,11 @@
 
 完整汇总见 [`results/cora_baseline_v1/summary.json`](results/cora_baseline_v1/summary.json)，基线检查点见 [v0.1.0 Release](https://github.com/tanguangda520-sketch/cora-gnn-robustness/releases/tag/v0.1.0)。
 
+## 深度、重连与随机扰动
+
+- **深度与重连**：八层 GCN 的测试准确率为 76.81%，比两层低 3.80 个百分点；度守恒重连实验进一步比较了图结构变化带来的模型收益。实验包含表示分析、十张图和汇总表。[查看 B 的结果](B/README.md)
+- **随机扰动**：冻结干净模型后，分别施加随机删边、随机加边和特征遮蔽。20% 随机加边使 GCN 的测试 Accuracy 平均下降 2.90 个百分点；MLP 不受纯边扰动影响，但 20% 特征遮蔽使其 Accuracy 平均下降 3.44 个百分点。[查看 C 的结果与曲线](C/README.md)
+
 ## 已实现
 
 - 两层 MLP 与可配置层数的 GCN
@@ -52,7 +57,7 @@ python -m experiments.a03_check_public_api
 运行测试：
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -v
 ```
 
 ## 复现基线
@@ -79,6 +84,7 @@ python -m experiments.a05_verify_baselines
 ## 文档
 
 - [过平滑与重连实验复现指南](B/docs/reproduction.md) · [第 6、7 章结果与图表](B/README.md)
+- [随机扰动实验设置、结果与复现](C/README.md)
 - [公共 API](docs/api.md)：数据、训练、评估、检查点与层间表示
 - [实验设计](docs/experiments.md)：基线、过平滑、异配和随机扰动
 - [结果记录](docs/results.md)：目录结构、结果字段与复现审计
@@ -86,12 +92,14 @@ python -m experiments.a05_verify_baselines
 ## 项目结构
 
 ```text
-configs/       实验配置
-src/           数据、模型、训练评估和结果保存
-experiments/   可重复运行的实验入口
-tests/         自动化测试
-docs/          接口与实验文档
+configs/       基线实验配置
+src/           公共数据、模型、训练评估和结果保存
+experiments/   基线与公共接口实验入口
+tests/         公共接口和指标测试
+docs/          公共接口与实验文档
 results/       基线历史、单次运行记录和汇总结果
+B/             深度、表示分析、度守恒重连及图表
+C/             随机扰动、鲁棒性结果及图表
 ```
 
 ## 开发进度
@@ -100,5 +108,6 @@ results/       基线历史、单次运行记录和汇总结果
 - [x] MLP、GCN 基线与统一实验框架
 - [x] 结果保存、检查点和复现审计
 - [x] 过平滑与异配实验
-- [ ] 随机删边、随机加边和特征遮蔽实验
-- [ ] 汇总图表与实验报告
+- [x] 随机删边、随机加边和特征遮蔽实验
+- [x] 实验汇总图表
+- [ ] 综合实验报告与汇报
