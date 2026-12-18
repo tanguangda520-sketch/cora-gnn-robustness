@@ -20,7 +20,10 @@ def configure():
     mpl.use("Agg")
     from matplotlib import font_manager
     fonts = {f.name for f in font_manager.fontManager.ttflist}
-    options = ("Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "SimHei")
+    options = (
+        "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+        "PingFang SC", "PingFang HK", "Arial Unicode MS", "Hiragino Sans GB", "SimHei",
+    )
     font = next((x for x in options if x in fonts), None)
     if font is None:
         raise RuntimeError("Install a Chinese font, for example Noto Sans CJK SC")

@@ -40,10 +40,10 @@
 git clone https://github.com/tanguangda520-sketch/cora-gnn-robustness.git
 cd cora-gnn-robustness
 
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements.txt -r B/requirements.txt
 ```
 
 首次运行时，PyTorch Geometric 会将 Cora 数据准备到 `data/Planetoid/Cora`。
